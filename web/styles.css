@@ -1,0 +1,27 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #174797;
+}
+
+body {
+  font: 1rem/1.5 system-ui;
+  margin: 1rem;
+}
+
+article {
+  padding: 1rem;
+  border: 1px solid #8292ab;
+  border-radius: .6rem;
+}
+
+article h3 {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

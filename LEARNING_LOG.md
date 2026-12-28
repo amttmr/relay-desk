@@ -1,5 +1,9 @@
 # Relay Desk · Learning log
 
+**Daily revision notes** — [Open the Word guide](./Angular-Revision-Notes.docx). After each completed lesson, update this same document alongside the log. Use a numbered day heading, concise definitions, a Relay Desk example and a quick question with its answer. Preserve existing notes and edits. Check the layout in Word and record the last day covered here.
+
+**Revision guide updated through Day 003** — Days 001–003 each have a dedicated page.
+
 ## Day 001 · HTML and the browser
 
 - **Date and mode** — 2026-12-26 · Guided practice
@@ -51,4 +55,55 @@
 - **Checkpoint B** — The learner predicted that the address would end in `#orders` and focus would fail to reach main. Both proposed repairs correctly matched the fragment and ID, earning the remaining point for Q5.
 - **Checkpoint A** — The learner identified `<main>` as the primary content and `<article>` as independent content, earning the remaining point for Q1. In Relay Desk, these elements distinguish the queue from each self-contained ticket. A plain `<div>` alone conveys neither role.
 - **Status** — Explained and complete. Final score 10/10 after both follow-ups.
-- **Next action** — Wait for the learner to request Day 003.
+- **Next action** — Learner requested Day 003 on 2026-12-28.
+
+## Day 003 · Forms and native constraints
+
+- **Date and mode** — 2026-12-28 · Guided practice
+- **Goal** — Collect a ticket title and priority with visible labels and browser validation (Week 01 · R1, R8). Follow a valid GET submission to the address bar and check whether the queue changes.
+- **Prediction** — Learner predicted “it will move focus to text box” when clicking the Title label. Confirmed in Chrome.
+- **Files and tools** — Inserted a form after the Queue heading in `web/index.html`. Kept the learner's `#tickets` shortcut and both tickets. The mentor used Chrome 159.0.8154.113 and Node 22.19.0 for browser checks. No dependencies installed.
+- **Repeat** — From `D:\Angular_workspace`, open `file:///D:/Angular_workspace/web/index.html`. Click Title, type `VPN` manually and press Create. Extend the title to `VPN drops`, choose high, press Create and reload. Inspect the address and count the tickets. Close the tab to finish. No server required.
+
+| Check | Expected | Observed in Chrome |
+| --- | --- | --- |
+| Day 002 navigation | Tab and Enter reach the queue | Focus reached main#tickets, then Tab reached Title |
+| Label and defaults | Clicking Title focuses the input. Priority begins at normal. | Both matched. Priority also had a visible associated label. |
+| Empty or short title | Browser blocks submission | Empty triggered required. VPN triggered the 5-character minimum hint. No query appeared. |
+| Valid title and high priority | Both names and values appear in the address | `?title=VPN+drops&priority=high` |
+| Reload after submission | Only the original tickets remain | R-101 New and R-102 Active after submission and reload |
+| Upper bound | At most 80 characters | Chrome kept 80 of 81 typed letters |
+| Five spaces | Compare native validation with meaningful text | Chrome accepted five spaces. The original length was 5 and the trimmed length was 0. |
+
+- **Evidence** — 15/15 browser checks passed, including the whitespace case. No page corrections required. Chrome closed after testing.
+
+### Learner review · 2026-12-28
+
+- **Exercise** — The learner explained that five spaces pass the length check because each space counts. Trimming leaves an empty title. The form does not trim automatically. Application code must trim the value and validate the result.
+- **Assessment** — 10/10 across five answers. The learner connected form submission with validation, distinguished the unique input ID from the submitted field name across Q2 and Q4, explained the three constraints and identified why the static queue stays unchanged. The form groups controls and the browser submits their named values using GET.
+- **Status** — Explained and complete. No changes to the form were needed.
+- **Next action** — Learner requested Day 004 on 2026-12-28.
+
+## Day 004 · CSS cascade, box model and focus
+
+- **Date and mode** — 2026-12-28 · Guided practice
+- **Goal** — Use CSS to separate ticket content visually, understand which styling rule wins and follow keyboard focus (Week 01, R1 and R8).
+- **Prediction prompt** — Where will extra space appear if the padding on both cards increases?
+- **Files and tools** — Linked the new `web/styles.css` from the head of `web/index.html`. Preserved the form, queue and `#tickets` link. Mentor checks used Chrome 159.0.8154.113 and Node 22.19.0. No packages installed.
+- **Repeat** — Open `file:///D:/Angular_workspace/web/index.html` in a fresh tab. Press Tab twice to reach Title. Right-click the first ticket heading, choose Inspect, select the enclosing article and open Computed. Read the padding, border and margin in the box model. Close the tab when done. No server required.
+
+| Browser check | Expected | Observed |
+| --- | --- | --- |
+| Cards and focus | Rounded cards, blue headings and visible keyboard focus | Both headings used #174797. The link, input, dropdown and button each showed a 3px blue outline with a 3px offset. |
+| Box model | Padding sits inside the border | Each article had 16px padding, 1px border and 0px margin. Temporarily doubling padding moved the left edge of the heading from 17px to 33px inside the outer edge. The gap between cards stayed at 0px. |
+| Assigned width | Border-box includes both padding and border | A temporary 300px card left 266px for content. |
+| Cascade | Compare specificity, then source order for tied selectors | Tested later rules in memory, removed both experiments and confirmed the original blue headings. |
+| Regression | Layout fits and earlier interactions work | No horizontal overflow at 360px and 1280px. The skip link reached main#tickets. VPN was blocked and VPN drops with high submitted the expected query. Both tickets remained. |
+
+- **Issue and rerun** — Doubling padding triggered a vertical scrollbar in a short test window. The first width assertion missed the 15px scrollbar. Corrected the test to use available width and repeated in a taller window. All 24 checks passed. No test styles were saved. Chrome closed after testing.
+
+### Learner review · 2026-12-29
+
+- **Exercise** — The learner added a later red `h3` rule and explained that `article h3` kept both ticket headings blue because it is more specific. The mentor removed the remaining experiment and verified that the saved CSS matched the Day 004 example after normalizing whitespace.
+- **Assessment** — 8/10 so far. Full credit for Q1, Q3, Q4 and Q5. The learner correctly calculated 400px total and 350px content with border-box, and 450px total with content-box. Q2 was unfinished.
+- **Next action** — Stay on Day 004. Ask the learner to distinguish padding from margin using the ticket cards. After the assessment is complete, update the Word revision guide and record the final score.

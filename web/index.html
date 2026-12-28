@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay Desk</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a href="#tickets">Skip to queue</a>
@@ -12,6 +13,18 @@
   </header>
   <main id="tickets" tabindex="-1">
     <h2>Queue</h2>
+    <form>
+      <label for="title">Title</label>
+      <input id="title" name="title" required minlength="5" maxlength="80">
+      <label>
+        Priority
+        <select name="priority">
+          <option>normal</option>
+          <option>high</option>
+        </select>
+      </label>
+      <button type="submit">Create</button>
+    </form>
     <article>
       <h3>R-101 · Printer offline</h3>
       <p>Status: New</p>
