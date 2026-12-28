@@ -2,7 +2,7 @@
 
 **Daily revision notes** — [Open the Word guide](./Angular-Revision-Notes.docx). After each completed lesson, update this same document alongside the log. Use a numbered day heading, concise definitions, a Relay Desk example and a quick question with its answer. Preserve existing notes and edits. Check the layout in Word and record the last day covered here.
 
-**Revision guide updated through Day 003** — Days 001–003 each have a dedicated page.
+**Revision guide updated through Day 004** — Days 001–004 each have a dedicated page.
 
 ## Day 001 · HTML and the browser
 
@@ -105,5 +105,7 @@
 ### Learner review · 2026-12-29
 
 - **Exercise** — The learner added a later red `h3` rule and explained that `article h3` kept both ticket headings blue because it is more specific. The mentor removed the remaining experiment and verified that the saved CSS matched the Day 004 example after normalizing whitespace.
-- **Assessment** — 8/10 so far. Full credit for Q1, Q3, Q4 and Q5. The learner correctly calculated 400px total and 350px content with border-box, and 450px total with content-box. Q2 was unfinished.
-- **Next action** — Stay on Day 004. Ask the learner to distinguish padding from margin using the ticket cards. After the assessment is complete, update the Word revision guide and record the final score.
+- **Initial assessment** — 8/10. Full credit for Q1, Q3, Q4 and Q5. The learner correctly calculated 400px total and 350px content with border-box, and 450px total with content-box.
+- **Final checkpoint** — The learner chose padding for space between the text and the card border and margin for space between cards. Q2 earned 2/2.
+- **Status** — Day 004 complete. Final score 10/10. Added the CSS notes, specificity experiment and box model calculation to the Word guide and checked all four pages in Word.
+- **Next action** — Wait for the learner to request Day 005.
