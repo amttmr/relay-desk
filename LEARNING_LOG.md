@@ -108,4 +108,29 @@
 - **Initial assessment** — 8/10. Full credit for Q1, Q3, Q4 and Q5. The learner correctly calculated 400px total and 350px content with border-box, and 450px total with content-box.
 - **Final checkpoint** — The learner chose padding for space between the text and the card border and margin for space between cards. Q2 earned 2/2.
 - **Status** — Day 004 complete. Final score 10/10. Added the CSS notes, specificity experiment and box model calculation to the Word guide and checked all four pages in Word.
-- **Next action** — Wait for the learner to request Day 005.
+- **Next action** — Learner requested Day 005 on 2026-12-29.
+
+## Day 005 · Grid, Flexbox and media queries
+
+- **Date and mode** — 2026-12-29 · Guided practice and Week 01 demonstration
+- **Goal** — Display the same two tickets across screen sizes and keep the form usable with a keyboard and at 200% zoom (R1 and R8).
+- **Prediction prompt** — What happens to the two columns when a 1280px viewport is zoomed to 200%?
+- **Files and tools** — Grouped both articles inside `div.tickets` in `web/index.html`. Updated `web/styles.css` with Grid, Flexbox, input sizing, a 48rem media query and long-word wrapping. Preserved `main#tickets` and the form. Verified with Chrome 159.0.8154.113 and Node 22.19.0. No packages installed.
+- **Repeat** — Open `file:///D:/Angular_workspace/web/index.html` from `D:\Angular_workspace`. In Chrome press F12 and Ctrl+Shift+M. In Responsive mode try widths 360 and 1280 at normal page zoom. Exit device mode, close DevTools and try Chrome page zoom at 200%. Reset with Ctrl+0. Close the tab to finish. No server required.
+
+| Mentor check | Expected | Observed |
+| --- | --- | --- |
+| 360 CSS px | Cards stack and controls wrap | One 328px column, 16px gap. Priority and Create both fit on the second line. Also passed at 320px. |
+| 1280 CSS px | Two equal cards | Two 616px columns and a 16px gap. All form controls fit on one line. |
+| Breakpoint at the default font size | 48rem starts at 768px | One column at 767px and two at 768px. |
+| Same desktop window at 200% zoom | Narrower CSS viewport | 640 CSS px, one 608px column. Create remained visible and keyboard reachable. |
+| Long unbroken heading | Wrap within the card | The test title wrapped without horizontal overflow at 320, 360 and 1280px and at 200% zoom. The original heading was restored. |
+| Earlier features | Keyboard shortcut, focus and form still work | The skip link focused main, then Tab reached Title. VPN failed validation. VPN drops with high submitted the expected query. Both tickets remained. |
+
+- **Failure and rerun** — Disabling wrapping in memory caused the heading to overflow on desktop and the entire page to overflow on narrow screens. Expanded the test to check both. All 45 checks passed on the final run. No test overrides were saved. Chrome closed after verification.
+
+### Learner review · 2026-12-29
+
+- **Assessment** — 9/10 so far. Q1, Q2, Q3 and Q5 earned 2/2 each. The learner explained responsive design, distinguished Grid from Flexbox, identified the 767px and 768px layouts and correctly divided 900px into thirds. The two shares are 300px and 600px. The min-width condition includes the threshold itself.
+- **Long title** — Q4 earned 1/2. The learner identified the overflow and the effect of `overflow-wrap: anywhere`. The saved page has the original title and wrapping rule. Clarify that rem depends on the root font size in a declaration such as padding, while px is a CSS length unit. The 16px conversion was specific to the tested settings.
+- **Next action** — Stay on Day 005. Review a rem conversion, the learner’s independent grid CSS and their observations at 360px, 1280px and 200% zoom. After the demonstration, finalize Week 01 and add Day 005 to the Word guide.
