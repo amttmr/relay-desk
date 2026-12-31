@@ -2,7 +2,7 @@
 
 **Daily revision notes** — [Open the Word guide](./Angular-Revision-Notes.docx). After each completed lesson, update this same document alongside the log. Use a numbered day heading, concise definitions, a Relay Desk example and a quick question with its answer. Preserve existing notes and edits. Check the layout in Word and record the last day covered here.
 
-**Revision guide updated through Day 004** — Days 001–004 each have a dedicated page.
+**Revision guide updated through Day 008** — Days 001–008 each have a dedicated page.
 
 ## Day 001 · HTML and the browser
 
@@ -131,6 +131,100 @@
 
 ### Learner review · 2026-12-29
 
-- **Assessment** — 9/10 so far. Q1, Q2, Q3 and Q5 earned 2/2 each. The learner explained responsive design, distinguished Grid from Flexbox, identified the 767px and 768px layouts and correctly divided 900px into thirds. The two shares are 300px and 600px. The min-width condition includes the threshold itself.
+- **Assessment** — 9/10. Q1, Q2, Q3 and Q5 earned 2/2 each. The learner explained responsive design, distinguished Grid from Flexbox, identified the 767px and 768px layouts and correctly divided 900px into thirds. The two shares are 300px and 600px. The min-width condition includes the threshold itself.
 - **Long title** — Q4 earned 1/2. The learner identified the overflow and the effect of `overflow-wrap: anywhere`. The saved page has the original title and wrapping rule. Clarify that rem depends on the root font size in a declaration such as padding, while px is a CSS length unit. The 16px conversion was specific to the tested settings.
-- **Next action** — Stay on Day 005. Review a rem conversion, the learner’s independent grid CSS and their observations at 360px, 1280px and 200% zoom. After the demonstration, finalize Week 01 and add Day 005 to the Word guide.
+- **Status** — Day 005 complete at the learner’s request. Added the Day 005 page to the Word guide and checked all five pages in Word.
+
+## Week 01 review · Complete on 2026-12-29
+
+- **Score** — 49/50 (98%). Days 001–004 earned 10/10 each and Day 005 earned 9/10.
+- **Evidence** — The learner explained the DOM, repaired a skip link, diagnosed whitespace validation, calculated box widths and explained selector specificity and responsive layout. The mentor verified the queue at 360px, 1280px and 200% zoom.
+- **For later practice** — The learner requested progression before submitting the final rem conversion, independent Grid rebuild and personal viewport observations. These remain unassessed. Review how changing the root font size affects rem-based padding.
+
+## Day 006 · Values, variables and strings
+
+- **Date and mode** — 2026-12-29 · Week 02, guided JavaScript practice
+- **Goal** — Represent R-101 as data, trim the title and print a priority label (R1, R2, R7).
+- **Prediction** — The learner correctly predicted that trim removes whitespace at the start and end while keeping the space between words.
+- **Files and tools** — Created `web/d06.mjs`. Used the existing Node.js v22.19.0 (Jod LTS) and npm 11.12.1. The course lists Node 26.15.1 as its baseline. The installed runtime supports this standalone exercise. No installations or changes to the page were needed.
+- **Repeat** — In PowerShell at `D:\Angular_workspace`, run `node --version`, `npm --version` and `node web/d06.mjs` on separate lines. The script prints once and exits. No server or browser required.
+
+| Mentor check | Expected and observed |
+| --- | --- |
+| Original and final runs | R-101 · Printer offline · high |
+| Boolean false | R-101 · Printer offline · normal |
+| Extra spaces inside the title | All three internal spaces remained |
+| Five spaces as the title | Empty title printed between separators. Trimming alone does not validate input. |
+| Reassign the constant ID | Node exited with code 1 and reported `TypeError: Assignment to constant variable.` |
+
+- **Initial evidence** — Syntax check and all six execution checks passed, including the expected failure. The initial file used high priority and the original ID.
+
+### Learner review · 2026-12-29
+
+- **Exercise A** — The learner set `high` to `false` in `web/d06.mjs`. The mentor ran the saved script and confirmed `R-101 · Printer offline · normal`.
+- **Initial assessment** — 8/10. Full credit on Q1, Q2 and Q4. Q3 earned 1/2 for recognizing what trim returns. Q5 earned 1/2 for predicting Open.
+- **Verification** — Node showed that `message.trim()` returned 11 characters while `message` retained 15. After reassignment, `message` contained 11 characters. The false branch printed Open.
+- **Follow-up assessment** — 10/10 on the five questions. The learner explained why the unassigned return value leaves the original string unchanged and why a false condition selects the second expression. Node confirmed `Angular`, `ANGULAR` after reassignment and `Please login`.
+- **Exercise B** — The learner reported `TypeError: Assignment to constant variable.` when reassigning the ID. The saved file reproduced the same error on `high = true` after `const high = false`. The mentor restored the single declaration `const high = true` and verified `R-101 · Printer offline · high`.
+- **Exercise C** — The learner wrote `web/d06_excersize.mjs` with the correct ID, title cleanup, ternary and template literal. The first run printed high. The learner identified `false` as the required value and explained that it selects the branch after the colon. The mentor applied that one-line correction.
+- **Verification** — Both priority branches passed in memory and the original R-101 example still worked. The saved file passed the syntax check. Running `node web/d06_excersize.mjs` printed exactly `R-105 · Monitor flickers · normal`.
+- **Status** — Day 006 complete. Assessment 10/10 and all three exercises verified. Added the R-105 example to page 6 of the Word revision guide and verified that pages 1–5 were unchanged.
+- **Next action** — Learner requested Day 007 on 2026-12-29.
+
+## Day 007 · Functions, conditions and boundaries
+
+- **Date and mode** — 2026-12-29 · Week 02, guided JavaScript practice
+- **Goal** — Write a reusable ticket title check. Reject non-string input before calling trim and accept trimmed lengths from 5 through 80 inclusive (R1, R2, R7).
+- **Prediction** — The learner predicted false, true, true. Correct for null and Paper. The middle input has five characters before trimming and only three afterward. Revisit why the order of trim and length matters.
+- **Files and tools** — Created `web/d07.mjs` with `validTitle(value)` and a three-item map example. Used Node.js v22.19.0. The browser form and Day 006 files are unchanged.
+- **Repeat** — In PowerShell at `D:\Angular_workspace`, run `node web/d07.mjs` followed by `node web/d07_exercise.mjs`. Each script prints its results and exits. No server or browser required.
+
+| Mentor check | Expected and observed |
+| --- | --- |
+| Three-item example | `[ false, false, true ]`. The first return rejects null. The second return rejects the three-letter VPN title and accepts Paper. |
+| Wrong types | null, undefined, a number, a Boolean and an array all returned false without calling trim. |
+| Whitespace | Empty text and five spaces failed. Padded Paper jam passed. Internal spaces count. |
+| Length limits | Four and 81 letters failed. Five and 80 passed. Surrounding spaces did not change the result for 4, 80 or 81 letters. |
+| Previous examples | R-101 still printed high and R-105 still printed normal. |
+
+- **Evidence** — Syntax check, 17 direct input cases, the mapped array and the saved program output all passed. No temporary test code was added to the file.
+
+### Learner review · 2026-12-29
+
+- **Initial assessment** — 9/10. Q1–4 earned full credit. The learner distinguished parameters from arguments, explained the early return, supplied counterexamples to the OR condition and correctly calculated 11 characters in Hello World. Q5 earned 1/2 for explaining map and predicting the error.
+- **Callback check** — Node confirmed that calling `validTitle()` alone returns false. The missing argument becomes undefined and the type guard handles it. Both `inputs.map(validTitle())` and `inputs.map(false)` raised `TypeError: boolean false is not a function`.
+- **Exercise A** — The learner added all four boundary tests to `web/d07.mjs`. Node confirmed that 4 and 81 letters fail while 5 and 80 pass. Both limits are inclusive.
+- **Exercise B** — Ran `web/d07_exercise.mjs`. The five username results were false, false, true, true and false. The separate length example printed 11. All 15 mentor checks on validUsername passed, including both inclusive limits and whitespace cases.
+- **Final checkpoint** — The learner correctly predicted `[2, 4, 6]` for `numbers.map(double)` and explained that `double(5)` evaluates to 10 before map runs. Node confirmed `TypeError: number 10 is not a function`. Full credit for Q5.
+- **Status** — Day 007 complete. Final assessment 10/10 and both exercises verified. Added page 7 to the Word guide and verified that pages 1–6 remained unchanged.
+- **Next action** — Learner requested Day 008 on 2026-12-29.
+
+## Day 008 · Objects, arrays and immutable updates
+
+- **Date and mode** — 2026-12-29 · Week 02, guided JavaScript practice
+- **Goal** — Count unresolved tickets and create an updated queue where R-101 becomes active while its original status remains new (R1, R2, R7).
+- **Prediction prompt** — With one new ticket and one resolved ticket, how many are unresolved before and after activating the new ticket?
+- **Files and tools** — Created `web/d08.mjs` using Node.js v22.19.0. Ran the two-ticket version first, then saved the four course tickets in order with the two fields needed for this lesson. The browser page is unchanged.
+- **Repeat** — In PowerShell at `D:\Angular_workspace`, run `node web/d08.mjs`. The script prints the count and comparison, then exits. No browser or server required.
+
+| Mentor check | Expected and observed |
+| --- | --- |
+| Two records | 1 unresolved before and after. Printed `1` and `new active true`. The second ticket was R-103. |
+| Four records | Printed `3` and `new active true`. R-101, R-102 and R-104 are unresolved. The second ticket is now R-102. |
+| Object identity | The arrays differ. Only R-101 is a new object. R-102, R-103 and R-104 retain their original references. |
+| Direct assignment in memory | Both views showed active for R-101. The count stayed 3, so the count alone could not detect the mutation. |
+| Regression | Selecting by ID worked after reversing the order. A missing ID left all tickets unchanged. The saved program still preserved the original status. Both Day 007 programs ran successfully. |
+
+- **Evidence** — 7 checks passed with two records and 17 with four, including status totals for both arrays. The experimental changes ran in memory only.
+
+### Learner review · 2026-12-31
+
+- **Initial assessment** — 8/10. Q2–4 earned full credit for const and mutation, array methods and reference equality. Q1 earned 1/2 for the definitions. Q5 earned 1/2 for the correct spread order.
+- **Exercise A** — Ran `node web/d08_exercise.mjs`. The learner listed all IDs, selected R-101 and R-104, counted one resolved ticket and updated R-104 in a separate object. The original R-104 stayed new.
+- **Exercise B** — The learner’s reduce counted 2 new, 1 active and 1 resolved. The script printed a total of 4. The mentor verified `totalLength === tickets.length` in memory.
+- **Exercise C** — Both logged statuses were active. R-101 was shared by tickets, immutable and updated. Direct assignment also changed the R-101 visible in immutable. The earlier counts still described the queue before that change.
+- **Verification** — 13 checks passed against the exercise, including the direct assignment behavior. The learner’s files were preserved.
+- **Final assessment** — 10/10 on the five questions after follow-up. The learner identified `rows[2].status` and correctly predicted active for the copy and new for the original. Node confirmed both answers. To print the third status in a script, use `console.log(rows[2].status)`.
+- **Practical feedback** — The learner explained why const allows a property edit. The mentor clarified why both arrays showed it. R-101 was shared, whereas R-104 was copied. In a temporary test, changing the original R-104 to resolved left its copy active. Revisit this distinction when working with arrays again.
+- **Status** — Day 008 complete. Added the comparison to page 8 of the Word guide and verified pages 1–7 were unchanged. No code files edited.
+- **Next action** — Wait for the learner to request Day 009.
