@@ -2,7 +2,7 @@
 
 **Daily revision notes** — [Open the Word guide](./Angular-Revision-Notes.docx). After each completed lesson, update this same document alongside the log. Use a numbered day heading, concise definitions, a Relay Desk example and a quick question with its answer. Preserve existing notes and edits. Check the layout in Word and record the last day covered here.
 
-**Revision guide updated through Day 008** — Days 001–008 each have a dedicated page.
+**Revision guide updated through Day 009** — Days 001–009 each have a dedicated page.
 
 ## Day 001 · HTML and the browser
 
@@ -227,4 +227,32 @@
 - **Final assessment** — 10/10 on the five questions after follow-up. The learner identified `rows[2].status` and correctly predicted active for the copy and new for the original. Node confirmed both answers. To print the third status in a script, use `console.log(rows[2].status)`.
 - **Practical feedback** — The learner explained why const allows a property edit. The mentor clarified why both arrays showed it. R-101 was shared, whereas R-104 was copied. In a temporary test, changing the original R-104 to resolved left its copy active. Revisit this distinction when working with arrays again.
 - **Status** — Day 008 complete. Added the comparison to page 8 of the Word guide and verified pages 1–7 were unchanged. No code files edited.
-- **Next action** — Wait for the learner to request Day 009.
+- **Next action** — Learner requested Day 009 on 2026-12-31.
+
+## Day 009 · DOM events and closure state
+
+- **Date and mode** — 2026-12-31 · Week 02, guided browser practice
+- **Goal** — Respond to form submissions, validate trimmed titles, remember the next ID between calls and append ticket headings without navigating away (R1, R2, R7).
+- **Prediction prompt** — What IDs would two submissions receive if the counter were initialized inside the submit callback?
+- **Files and tools** — Linked the deferred classic script `web/app.js` from `web/index.html`. The script owns the counter and appends a heading to each new card in the current DOM. Used Node.js v22.19.0 and Chrome 159.0.8154.113. No packages installed.
+- **Repeat** — From `D:\Angular_workspace`, run `node --check web/app.js` for syntax. Open `file:///D:/Angular_workspace/web/index.html` in Chrome. Click Create for Paper jam and press Enter in Title for Cable missing. Compare the queue and address before and after Ctrl+R. Close the tab to finish. No server runs.
+
+| Browser check | Expected and observed |
+| --- | --- |
+| Click and Enter | R-105 · Paper jam and R-106 · Cable missing appeared in order. Both submissions kept the current document and URL. The form reset after each success. |
+| Validation | The browser blocked VPN. Five spaces and padded three- and four-letter titles stayed in the field without adding a card. No ID was consumed. The initial listener returned silently for trimmed lengths outside the range. |
+| Literal text | The next valid entry became R-107. Its heading showed the literal text `<b>demo</b>` with no child HTML elements. |
+| Boundaries and layout | Titles of 5 and 80 letters passed. The 80-letter title fit without horizontal overflow at 360px. |
+| Refresh and keyboard | Reload restored R-101 and R-102. The skip link and Tab reached Title, and the next successful submission started at R-105 again. |
+
+- **Evidence** — Syntax check and all 26 Chrome checks passed with no uncaught JavaScript errors. The temporary test browser closed. New tickets exist only in the open document.
+
+### Learner review · 2027-01-01
+
+- **Initial assessment** — 9/10. The learner correctly explained selectors, preventing default form navigation, click and Enter submission, closure state, and textContent. Node confirmed 10, 11, 12 for the closure. The original increment example printed 100, 101, 102, 102. Reading id alone leaves it unchanged.
+- **Final checkpoint** — The learner correctly predicted 101, 101, 102 for ++id, id++, id starting at 100 and explained the difference between the returned and stored values. Full credit for Q5.
+- **Practical work** — The learner added priority display and a visible error that prevented whitespace-only entries from consuming an ID. Chrome confirmed that the demo in the HTML was bold, while entering the same markup into Title produced literal text.
+- **Issue and correction** — The error paragraph remained visible after a valid retry. The mentor cleared its text after validation, reused one FormData object, restored required and length constraints, linked the error to Title and removed the temporary bold demo.
+- **Verification** — Syntax check and all 33 final Chrome checks passed. A valid retry created R-105 with high priority and cleared the error. Enter created R-106 with normal priority. Reload restored the original tickets and reset the counter.
+- **Status** — Day 009 complete. Final assessment 10/10. Added page 9 to the Word guide and verified pages 1–8 were unchanged.
+- **Next action** — Wait for the learner to request Day 010.
