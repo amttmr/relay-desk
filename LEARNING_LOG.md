@@ -2,7 +2,7 @@
 
 **Daily revision notes** — [Open the Word guide](./Angular-Revision-Notes.docx). After each completed lesson, update this same document alongside the log. Use a numbered day heading, concise definitions, a Relay Desk example and a quick question with its answer. Preserve existing notes and edits. Check the layout in Word and record the last day covered here.
 
-**Revision guide updated through Day 009** — Days 001–009 each have a dedicated page.
+**Revision guide updated through Day 010** — Days 001–010 each have a dedicated page.
 
 ## Day 001 · HTML and the browser
 
@@ -255,4 +255,36 @@
 - **Issue and correction** — The error paragraph remained visible after a valid retry. The mentor cleared its text after validation, reused one FormData object, restored required and length constraints, linked the error to Title and removed the temporary bold demo.
 - **Verification** — Syntax check and all 33 final Chrome checks passed. A valid retry created R-105 with high priority and cleared the error. Enter created R-106 with normal priority. Reload restored the original tickets and reset the counter.
 - **Status** — Day 009 complete. Final assessment 10/10. Added page 9 to the Word guide and verified pages 1–8 were unchanged.
-- **Next action** — Wait for the learner to request Day 010.
+- **Next action** — Learner requested Day 010 on 2027-01-01.
+
+## Day 010 · Promises, async functions and recovery
+
+- **Date and mode** — 2027-01-01 · Guided practice · Week 02 · R1, R2, R7
+- **Goal** — Simulate a 400 ms ticket save. Show progress, preserve a failed draft, assign an ID only on success and unlock the form after either outcome.
+- **Prediction prompt** — Which ID should Paper jam receive after Fail me? The learner correctly identified R-105 in Q5. The code runs next++ in appendCard after a successful save.
+- **Files and tools** — Updated `web/index.html` and `web/app.js`. Added `.gitignore` for local dependencies, generated output and environment files. Node.js v22.19.0, Git 2.50.0.windows.1 and Chrome 159.0.8154.113. The workspace already had a Git repository. No initialization or commit needed.
+- **Run again** — From `D:\Angular_workspace`, run `node --check web/app.js`, `git --version` and `git status --short`. Open `file:///D:/Angular_workspace/web/index.html` in Chrome. No server required.
+
+| Check | Expected and observed in Chrome |
+| --- | --- |
+| Submit Fail me with high priority | Saving… appeared, the controls locked and the two original cards stayed visible. Retry save appeared and the form unlocked with both values preserved. |
+| Change the title to Paper jam and press Enter | One R-105 card with high priority appeared after the delay, with no navigation. The status read R-105 saved. The form reset and unlocked. |
+| Regression checks | Rapid clicks and repeated Enter added one ticket per save. Whitespace failed validation. Literal markup stayed text. An 80-character title fit at 360px. Skip link and keyboard navigation worked. |
+| Reload | Only R-101 and R-102 remained. A new failure and retry produced R-105 again. |
+
+- **Verification** — Syntax and 35 browser checks passed without uncaught errors. The test browser closed. Git showed two modified web files and a new ignore file.
+- **Initial failure** — Two immediate `requestSubmit()` calls reproduced a duplicate R-106 with null priority. The second FormData read omitted the disabled select.
+
+### Learner review · 2027-01-01
+
+- **Assessment** — 10/10. The learner explained the three Promise states, async functions, await, recovery with finally, output order, ticket IDs and why a reload loses DOM changes. A Promise can also remain pending indefinitely.
+- **Execution order** — Ran the learner’s `node web/d08_exercise.mjs` example. The last four lines were C, A, D, B. Even with an already fulfilled Promise, await schedules the remaining work as a microtask, so D appears before B.
+- **Independent exercise** — The learner added an early return when button.disabled is true, immediately after preventDefault() and before FormData in `web/app.js`. The syntax check passed.
+- **Week 02 demonstration** — All 33 new Chrome checks passed against the saved code. The mentor sent two immediate requests for each of Fail me, Paper jam, Fail me and Printer offline. Both failures preserved the draft and unlocked the form. The queue gained only R-105 and R-106, both high priority, without navigation. Reload restored the original two cards. No uncaught errors. The test browser closed.
+- **Status** — Day 010 complete. Word page 10 added and checked in Word. Pages 1–9 rendered identically to the original. Week 02 daily assessment total 50/50.
+
+### Week 02 recall · 2027-01-02
+
+- **Rebuilt from memory** — The learner chose the correct Boolean properties for all three controls in `setSaving(saving)`. The priority line had one typo, `form.elemnts` instead of `form.elements`.
+- **Verification** — A Node test with simulated form controls reproduced a TypeError at `namedItem` after the button and title had locked. Correcting the spelling made all three controls follow false, true and false in sequence. The corrected function matched the saved `web/app.js`, which also passed the syntax check.
+- **Status** — Week 02 complete. Recall checkpoint passed with a spelling correction. Daily assessment total 50/50. Wait for the learner to request Day 011.
