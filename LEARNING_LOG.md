@@ -2,7 +2,7 @@
 
 **Daily revision notes** — [Open the Word guide](./Angular-Revision-Notes.docx). After each completed lesson, update this same document alongside the log. Use a numbered day heading, concise definitions, a Relay Desk example and a quick question with its answer. Preserve existing notes and edits. Check the layout in Word and record the last day covered here.
 
-**Revision guide updated through Day 010** — Days 001–010 each have a dedicated page.
+**Revision guide updated through Day 012** — Days 001–012 each have a dedicated page.
 
 ## Day 001 · HTML and the browser
 
@@ -287,4 +287,64 @@
 
 - **Rebuilt from memory** — The learner chose the correct Boolean properties for all three controls in `setSaving(saving)`. The priority line had one typo, `form.elemnts` instead of `form.elements`.
 - **Verification** — A Node test with simulated form controls reproduced a TypeError at `namedItem` after the button and title had locked. Correcting the spelling made all three controls follow false, true and false in sequence. The corrected function matched the saved `web/app.js`, which also passed the syntax check.
-- **Status** — Week 02 complete. Recall checkpoint passed with a spelling correction. Daily assessment total 50/50. Wait for the learner to request Day 011.
+- **Status** — Week 02 complete. Recall checkpoint passed with a spelling correction. Daily assessment total 50/50. Learner requested Day 011 on 2027-01-02.
+
+## Day 011 · Compiler, inference and annotations
+
+- **Date and mode** — 2027-01-02 · Guided practice · Week 03 · R1, R2, R3
+- **Goal** — Format a Relay Desk label in an isolated TypeScript project. Annotate the ID and title, infer the result, then compare the source with the JavaScript that Node runs.
+- **Prediction prompt** — Predict the text and return type of `label(101, ' Printer offline ')`. The guided check confirmed the formatted label and a string result.
+- **Setup** — Created `ts-lab/package.json`, `package-lock.json`, `tsconfig.json` and `d11.ts`. Installed TypeScript 7.1.2 as an exact local development dependency after the sandbox could not resolve the npm registry. Node v22.19.0, npm 11.12.1 and PowerShell 7.6.9. The existing ignore rules exclude node_modules and dist. The web application is unchanged.
+- **Repeat** — In `D:\Angular_workspace\ts-lab`, run `npx.cmd tsc -p tsconfig.json && node dist/d11.js` in PowerShell 7. The commands exit automatically. No browser or server is needed.
+
+| Check | Expected and observed |
+| --- | --- |
+| Valid call | Node printed `R-101 · Printer offline`. The generated JavaScript retained trim() and removed both parameter annotations. |
+| Inference | An exported copy in a temporary folder produced the declaration `label(id: number, title: string): string`. The source omits a return annotation. |
+| Type errors | In the temporary copy, a quoted ID triggered TS2345 and a misspelled string method triggered TS2339. The earlier JavaScript stayed unchanged after the ID error. No stale output was executed. |
+| Regression | After correction the first label and `R-102 · VPN drops` printed exactly as expected. All nine checks passed. |
+
+- **Day 010 follow-up** — With the course configuration, HTMLFormElement allows arbitrary named fields, so the compiler accepted `form.elemnts`. A separate test with `--noPropertyAccessFromIndexSignature` flagged it as TS4111. The course settings are unchanged.
+
+### Learner review · 2027-01-02
+
+- **Practical exercise** — The learner reported the TS2345 message for the quoted ID and observed the old JavaScript file. The saved call used 101 again. The mentor recompiled it successfully and Node printed `R-101 · Printer offline`.
+- **Initial assessment** — 9/10. Q1, Q3 and Q4 earned 2/2 each. The learner explained static checks and type erasure, distinguished compilation from execution and predicted boolean, false and true. Q2 and Q5 earned 1.5/2 each. The inferred type is number, which includes decimals. The command after && runs only on success.
+- **Verification** — A temporary copy accepted 101.5 as an ID and allowed fractions for both annotated and inferred number variables. The validation example produced false and true. A quoted ID triggered TS2345 and assigning 'Hello' to a number triggered TS2322. The compiler exited with code 1, left the previous output unchanged and the shell skipped the Node command. The learner's TypeScript source was unchanged.
+- **Revision guide** — Added the Day 011 page and checked it in Word. Pages 1–10 rendered identically to the previous guide.
+- **Follow-up** — 9.5/10. Full credit for Q5. The learner explained that && runs Node only if compilation succeeds. They identified the quoted assignment as the failure but still described cost as integer-only. Q2 remains at 1.5/2.
+- **Targeted check** — In a temporary project with the same settings, assigning 12.5 to cost compiled and printed `12.5 number false` for the value, typeof and Number.isInteger. Assigning '12.5' then produced TS2322 on line 3. The compiler exited with code 1, Node was skipped and the earlier output stayed unchanged.
+- **Final checkpoint** — The learner correctly identified the inferred type of salary as `number`, accepted both 50000.75 and -100, rejected '50000' and confirmed that TypeScript has no separate integer primitive. Full credit for Q2.
+- **Verification** — With the lab configuration, the compiler accepted both numeric assignments and reported TS2322 only for the string assignment. The original Day 011 program compiled and printed `R-101 · Printer offline`. The Word guide already covers number inference and whole-number checks on page 11.
+- **Status** — Day 011 complete. Final assessment 10/10 after review. Practical exercise passed.
+- **Next action** — Learner requested Day 012 on 2027-01-02.
+
+## Day 012 · Interfaces, optional fields and null
+
+- **Date and mode** — 2027-01-02 · Guided practice · Week 03 · R1, R2, R3
+- **Goal** — Describe a ticket row with a required read-only ID and an optional owner. Safely display the name or a fallback. Distinguish the TypeScript check from JavaScript runtime behavior.
+- **Prediction** — The learner correctly predicted an empty string when the owner exists and the name is empty. Ask why the nullish fallback preserves this value.
+- **Files and setup** — Created `ts-lab/d12.ts`. TypeScript 7.1.2 generated `ts-lab/dist/d12.js` using the existing strict settings. Node v22.19.0. No new dependencies or changes to the browser app.
+- **Repeat** — From `D:\Angular_workspace\ts-lab` in PowerShell 7, run `npx.cmd tsc -p tsconfig.json && node dist/d12.js`. The program exits automatically. No server is required.
+
+| Case | Expected and observed |
+| --- | --- |
+| Missing and named owners | The first line printed `Unassigned Mira`. |
+| Explicit null | The second line printed `Unassigned`. |
+| Empty name | The final line printed `""`. JSON.stringify makes the empty string visible. |
+| Compiled JavaScript | The interface and annotations disappeared. Optional chaining and the nullish fallback remained. |
+| Property changes | In a temporary copy the compiler accepted an owner assignment and rejected an ID change with TS2540. A separate plain JavaScript object allowed the same ID change. |
+| Additional checks | Explicit undefined failed with TS2375 under exactOptionalPropertyTypes. Missing id or missing owner name failed with TS2741. Unsafe direct access failed with TS18049. |
+
+- **Verification** — All 12 checks passed, including the Day 011 regression and unchanged output after failed compilations. The saved source has no intentional type errors.
+
+### Learner review · 2027-01-02
+
+- **Practical exercise passed** — The learner reported TS2540, explained why the shell skipped Node after compilation failed and observed R-999 in JavaScript. They correctly explained that const protects the variable binding while object properties can still change.
+- **Initial assessment** — 9.5/10. Full credit for Q1, Q2, Q3 and Q5. For Q4 the learner correctly explained both fallback rules and predicted the final four values. The first two outputs were reversed. Node confirmed `["Default", "", 100, 0, true, false]`.
+- **Code review** — The learner added the Product example to `ts-lab/d12.ts` and commented out the read-only assignment. The saved lab compiled and printed the original three lines followed by 0. In a temporary copy, restoring the assignment produced TS2540. The employee example printed No manager. Removing optional chaining produced TS18048 before execution.
+- **Revision guide** — Added page 12 with the Relay Desk example, definitions and an empty-string comparison. Verified in Word that pages 1–11 rendered unchanged.
+- **Follow-up** — The learner accurately described both rules again but reversed the outputs for nickname. Node confirmed that `nickname ?? 'Guest'` preserves the empty string and `nickname || 'Guest'` yields Guest. Score remains 9.5/10.
+- **Final checkpoint** — The learner correctly predicted that `username ?? 'Anonymous'` preserves the empty string and explained that only null or undefined triggers the fallback. Node confirmed the result. Full credit for Q4.
+- **Status** — Day 012 complete. Final assessment 10/10 after review. Practical exercise passed. The Word guide covers the distinction on page 12.
+- **Next action** — Wait for the learner to request Day 013.
